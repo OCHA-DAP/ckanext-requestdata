@@ -190,7 +190,7 @@ class RequestdataPlugin(plugins.SingletonPlugin, toolkit.DefaultDatasetForm):
                     context = {
                         'model': model,
                         'session': model.Session,
-                        'user': c.user or c.author,
+                        'user': c.user,
                         'auth_user_obj': c.userobj,
                         'defer_commit': True
                     }
