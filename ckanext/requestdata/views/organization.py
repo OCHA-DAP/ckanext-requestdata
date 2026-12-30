@@ -35,7 +35,7 @@ def _get_context():
     return {
         'model': model,
         'session': model.Session,
-        'user': g.user or g.author,
+        'user': g.user,
         'auth_user_obj': g.userobj
     }
 
@@ -57,7 +57,7 @@ def requested_data(id):
     except NotAuthorized:
         return abort(403, _('Not authorized to see this page.'))
 
-    org_meta = org_meta_dao.OrgMetaDao(id, g.user or g.author, g.userobj)
+    org_meta = org_meta_dao.OrgMetaDao(id, g.user, g.userobj)
     org_meta.fetch_all()
 
     request_params = request.args.to_dict() or request.form.to_dict()
